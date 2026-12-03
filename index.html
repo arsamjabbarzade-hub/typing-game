@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090714">
+  <title>KING TYPER — GOD MODE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="aurora aurora-a"></div><div class="aurora aurora-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="King Typer home"><span class="crown">♛</span><span>KING<span class="rainbow-text"> TYPER</span></span><small>GOD MODE</small></a>
+    <div class="top-right">
+      <div class="profile-chip"><span class="avatar">KA</span><span><b id="headerName">KING ARSAM</b><small id="rankLabel">NOVICE TYPIST</small></span></div>
+      <button class="round-btn" id="soundBtn" title="Toggle sound">🔊</button>
+      <button class="round-btn" id="settingsBtn" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse-dot"></span> THE ULTIMATE TYPING ARENA</div>
+      <h1>TYPE LIKE A <span class="rainbow-text">LEGEND.</span></h1>
+      <p>Speed is power. Precision is everything. Claim your crown.</p>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-icon">🏆</span><span class="stat-label">TOTAL XP</span><strong id="xpStat">0</strong><small>Lifetime experience</small></article>
+      <article class="stat-card"><span class="stat-icon">💎</span><span class="stat-label">COINS</span><strong id="coinStat">0</strong><small>Spend in the shop</small></article>
+      <article class="stat-card"><span class="stat-icon">⚡</span><span class="stat-label">BEST WPM</span><strong id="bestWpmStat">0</strong><small>Personal record</small></article>
+      <article class="stat-card"><span class="stat-icon">🔥</span><span class="stat-label">BEST SCORE</span><strong id="bestScoreStat">0</strong><small>Top run</small></article>
+    </section>
+
+    <nav class="tabs" aria-label="Game sections">
+      <button class="tab active" data-page="arena">⚔ ARENA</button>
+      <button class="tab" data-page="missions">🎯 MISSIONS</button>
+      <button class="tab" data-page="shop">🛍 SHOP</button>
+      <button class="tab" data-page="leaderboard">🏅 LEADERBOARD</button>
+    </nav>
+
+    <section id="arenaPage" class="page active">
+      <div class="arena-layout">
+        <div class="game-panel glass">
+          <div class="panel-heading"><div><span class="section-kicker">LIVE CHALLENGE</span><h2>Typing Arena</h2></div><div class="live-pill"><i></i> READY</div></div>
+          <div class="mode-row" id="modePicker">
+            <button class="mode-btn selected" data-mode="speed">⚡ <span>Speed Rush</span></button>
+            <button class="mode-btn" data-mode="survival">❤️ <span>Survival</span></button>
+            <button class="mode-btn" data-mode="endless">∞ <span>Endless</span></button>
+            <button class="mode-btn" data-mode="boss">👾 <span>Boss Battle</span></button>
+          </div>
+          <div class="game-hud">
+            <div class="hud-item"><small id="timerLabel">TIME LEFT</small><b id="timer">30</b></div>
+            <div class="hud-item"><small>SCORE</small><b id="score">0</b></div>
+            <div class="hud-item"><small>COMBO</small><b id="combo">x0</b></div>
+            <div class="hud-item"><small>LIVES</small><b id="lives">♥♥♥</b></div>
+          </div>
+          <div class="timer-track"><div id="timerBar"></div></div>
+          <div class="word-stage">
+            <div class="word-caption" id="wordCaption">TYPE THE WORD BELOW</div>
+            <div id="wordDisplay" class="word-display">KING ARSAM</div>
+            <div id="hint" class="hint">Choose a mode and press START to enter the arena.</div>
+            <div id="bossHealthWrap" class="boss-health-wrap hidden"><div class="boss-label"><span>👾 BOSS CORE</span><b id="bossPercent">100%</b></div><div class="boss-track"><div id="bossHealth"></div></div></div>
+          </div>
+          <label class="sr-only" for="typingInput">Type the displayed word</label>
+          <input id="typingInput" class="typing-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Press START, then type here..." disabled>
+          <div class="game-actions"><button id="startBtn" class="btn btn-primary">▶ START GAME</button><button id="restartBtn" class="btn btn-ghost">↻ RESET</button></div>
+          <div class="game-footer"><span>⌨ WPM <b id="wpm">0</b></span><span>🎯 ACCURACY <b id="accuracy">100%</b></span><span>✓ WORDS <b id="wordsDone">0</b></span></div>
+          <div id="resultOverlay" class="result-overlay hidden">
+            <div class="result-card"><div class="result-crown">👑</div><div class="section-kicker">RUN COMPLETE</div><h2 id="resultTitle">LEGENDARY!</h2><p id="resultMessage">You conquered the arena.</p><div class="result-numbers"><div><small>SCORE</small><b id="finalScore">0</b></div><div><small>WPM</small><b id="finalWpm">0</b></div><div><small>XP EARNED</small><b id="earnedXp">0</b></div></div><button id="againBtn" class="btn btn-primary">⚡ PLAY AGAIN</button></div>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <div class="side-card glass">
+            <div class="panel-heading"><div><span class="section-kicker">YOUR PROGRESS</span><h3>Rank Journey</h3></div><span class="rank-medal">🏆</span></div>
+            <div class="rank-name" id="rankName">NOVICE TYPIST</div>
+            <div class="rank-progress"><div id="rankBar"></div></div>
+            <div class="rank-meta"><span id="rankXp">0 XP</span><span id="nextRank">Next: Quick Fingers</span></div>
+          </div>
+          <div class="side-card glass">
+            <div class="panel-heading"><div><span class="section-kicker">SESSION STATS</span><h3>Performance</h3></div>📈</div>
+            <div class="mini-stat"><span>Games played</span><b id="gamesPlayed">0</b></div>
+            <div class="mini-stat"><span>Total words</span><b id="totalWords">0</b></div>
+            <div class="mini-stat"><span>Best combo</span><b id="bestCombo">0</b></div>
+            <div class="mini-stat"><span>Correct letters</span><b id="correctLetters">0</b></div>
+          </div>
+          <div class="tip-card"><span>💡 KING TIP</span><p>Accuracy first. Speed will follow. Keep your eyes on the word, not the keyboard.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="missionsPage" class="page">
+      <div class="page-heading"><div><span class="section-kicker">DAILY OBJECTIVES</span><h2>Mission Control</h2><p>Complete challenges to earn bonus coins and XP.</p></div><span class="big-emoji">🎯</span></div>
+      <div id="missionsList" class="mission-grid"></div>
+    </section>
+
+    <section id="shopPage" class="page">
+      <div class="page-heading"><div><span class="section-kicker">CUSTOMIZATION LAB</span><h2>Neon Shop</h2><p>Unlock a new look for your arena with your coins.</p></div><div class="wallet">💎 <b id="shopCoins">0</b></div></div>
+      <div id="shopGrid" class="shop-grid"></div>
+    </section>
+
+    <section id="leaderboardPage" class="page">
+      <div class="page-heading"><div><span class="section-kicker">HALL OF FAME</span><h2>Local Leaderboard</h2><p>Best scores saved on this browser.</p></div><span class="big-emoji">🏅</span></div>
+      <div class="glass leaderboard"><div class="leader-head"><span>RANK</span><span>PLAYER</span><span>MODE</span><span>SCORE</span></div><div id="leaderRows"></div></div>
+      <p class="notice">This leaderboard is local to this browser. A global online leaderboard needs a server and database; this version does not pretend to upload scores.</p>
+    </section>
+  </main>
+
+  <footer><span class="rainbow-text">KING TYPER</span> © 2026 <span>•</span> Built for legends, powered by practice.</footer>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card glass"><button class="modal-close" id="closeSettings">×</button><span class="section-kicker">CONTROL CENTER</span><h2>Game Settings</h2>
+      <label for="playerName">Player name</label><input id="playerName" maxlength="18" value="KING ARSAM">
+      <label for="difficulty">Word difficulty</label><select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed</option></select>
+      <label for="duration">Speed Rush duration</label><select id="duration"><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select>
+      <label class="toggle-line"><span>Sound effects</span><input id="soundToggle" type="checkbox" checked></label>
+      <button id="saveSettings" class="btn btn-primary full">SAVE SETTINGS</button>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
